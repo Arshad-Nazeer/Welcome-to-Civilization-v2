@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchResearchEDA } from '../../services/api';
+import { fetchResearchEDA, resolveStaticUrl } from '../../services/api';
 import { Loader2, Database, BarChart2, FileText, ExternalLink } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 
@@ -241,12 +241,12 @@ export const ResearchEDA: React.FC = () => {
             {filteredFigures.map((fig: any, idx: number) => (
               <div
                 key={idx}
-                onClick={() => setPreviewFigure(fig.url)}
+                onClick={() => setPreviewFigure(resolveStaticUrl(fig.url))}
                 className="group relative cursor-pointer overflow-hidden rounded-lg border border-slate-800/80 bg-dark-950 hover:border-blue-500/40 transition-all hover:shadow-panel"
               >
                 <div className="aspect-video bg-dark-950 flex items-center justify-center overflow-hidden">
                   <img
-                    src={fig.url}
+                    src={resolveStaticUrl(fig.url)}
                     alt={fig.name}
                     className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"

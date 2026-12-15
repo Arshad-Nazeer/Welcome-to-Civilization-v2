@@ -2,14 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://2a4ebded6e5eb4.app.lhr.life/api/$1"
-    },
-    {
-      "source": "/static/(.*)",
-      "destination": "https://2a4ebded6e5eb4.app.lhr.life/static/$1"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

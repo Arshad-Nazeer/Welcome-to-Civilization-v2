@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { fetchResearchResults } from '../../services/api';
+import { fetchResearchResults, resolveStaticUrl } from '../../services/api';
 import { Loader2, TrendingUp, BarChart3, Image as ImageIcon, ExternalLink } from 'lucide-react';
 
 export const ResearchResults: React.FC = () => {
@@ -216,12 +216,12 @@ export const ResearchResults: React.FC = () => {
             {modelVis.map((img: any, idx: number) => (
               <div
                 key={idx}
-                onClick={() => setPreviewImage(img.url)}
+                onClick={() => setPreviewImage(resolveStaticUrl(img.url))}
                 className="group cursor-pointer overflow-hidden rounded-lg border border-slate-800/80 bg-dark-950 hover:border-blue-500/40 transition-all hover:shadow-panel"
               >
                 <div className="aspect-video flex items-center justify-center p-2 bg-dark-950">
                   <img
-                    src={img.url}
+                    src={resolveStaticUrl(img.url)}
                     alt={img.title}
                     className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                     loading="lazy"

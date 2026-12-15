@@ -17,7 +17,7 @@ $ErrorActionPreference = "Stop"
 $rootDir = $PSScriptRoot
 $pythonPath = Join-Path $rootDir ".venv\Scripts\python.exe"
 $frontendDir = Join-Path $rootDir "frontend"
-$vercelJsonPath = Join-Path $frontendDir "vercel.json"
+$envProdPath = Join-Path $frontendDir ".env.production"
 
 if (-not (Test-Path $pythonPath)) {
     Write-Host "Error: Python virtual environment not found at $pythonPath" -ForegroundColor Red
@@ -156,24 +156,16 @@ try {
 
     Write-Host "[2/4] Tunnel live at: $tunnelUrl" -ForegroundColor Green
 
-    # 3. Update frontend/vercel.json (BOM-free UTF-8)
-    Write-Host "[3/4] Updating frontend/vercel.json..." -ForegroundColor Yellow
-    $vercelCfg = @{
-        '$schema' = "https://openapi.vercel.sh/vercel.json"
-        rewrites  = @(
-            @{ source = "/api/(.*)";    destination = "$tunnelUrl/api/`$1" },
-            @{ source = "/static/(.*)"; destination = "$tunnelUrl/static/`$1" },
-            @{ source = "/(.*)";        destination = "/index.html" }
-        )
-    } | ConvertTo-Json -Depth 4
-    [System.IO.File]::WriteAllText($vercelJsonPath, $vercelCfg + "`n", [System.Text.UTF8Encoding]::new($false))
+    # 3. Write tunnel URL to frontend/.env.production (BOM-free UTF-8)
+    Write-Host "[3/4] Configuring frontend API endpoint ($tunnelUrl)..." -ForegroundColor Yellow
+    [System.IO.File]::WriteAllText($envProdPath, "VITE_API_BASE_URL=$tunnelUrl`n", [System.Text.UTF8Encoding]::new($false))
 
     # 4. Redeploy Vercel production alias from repo root (matches rootDirectory=frontend)
     if (-not $SkipVercelDeploy) {
-        Write-Host "[4/4] Updating Vercel production proxy..." -ForegroundColor Yellow
+        Write-Host "[4/4] Updating Vercel production build..." -ForegroundColor Yellow
         Push-Location $rootDir
         try {
-            & npx --yes vercel --prod --yes
+            & npx --yes vercel --prod --yes -b "VITE_API_BASE_URL=$tunnelUrl"
             if ($LASTEXITCODE -ne 0) {
                 throw "Vercel deploy exited with code $LASTEXITCODE"
             }
