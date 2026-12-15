@@ -3,11 +3,11 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://REPLACE_WITH_YOUR_HF_SPACE.hf.space/api/$1"
+      "destination": "https://2a4ebded6e5eb4.app.lhr.life/api/$1"
     },
     {
       "source": "/static/(.*)",
-      "destination": "https://REPLACE_WITH_YOUR_HF_SPACE.hf.space/static/$1"
+      "destination": "https://2a4ebded6e5eb4.app.lhr.life/static/$1"
     },
     {
       "source": "/(.*)",
