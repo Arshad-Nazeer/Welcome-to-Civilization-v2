@@ -168,10 +168,10 @@ try {
     } | ConvertTo-Json -Depth 4
     [System.IO.File]::WriteAllText($vercelJsonPath, $vercelCfg + "`n", [System.Text.UTF8Encoding]::new($false))
 
-    # 4. Redeploy Vercel production alias
+    # 4. Redeploy Vercel production alias from repo root (matches rootDirectory=frontend)
     if (-not $SkipVercelDeploy) {
         Write-Host "[4/4] Updating Vercel production proxy..." -ForegroundColor Yellow
-        Push-Location $frontendDir
+        Push-Location $rootDir
         try {
             & npx --yes vercel --prod --yes
             if ($LASTEXITCODE -ne 0) {
