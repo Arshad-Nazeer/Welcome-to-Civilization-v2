@@ -27,8 +27,8 @@ export const ResearchLimitations: React.FC = () => {
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
       <div>
-        <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-          <AlertTriangle className="text-amber-400" size={20} />
+        <h3 className="text-base font-semibold text-slate-100 flex items-center gap-2">
+          <AlertTriangle className="text-amber-400" size={18} />
           Model Limitations, Truncation & External Baseline Disclosures
         </h3>
         <p className="text-xs text-slate-400 mt-0.5">
@@ -37,7 +37,7 @@ export const ResearchLimitations: React.FC = () => {
       </div>
 
       {/* Detoxify Disclosure Banner */}
-      <div className="p-5 rounded-xl bg-purple-950/20 border border-purple-500/30 text-xs space-y-2">
+      <div className="p-5 rounded-xl bg-purple-950/20 border border-purple-500/30 text-xs space-y-2 shadow-panel">
         <div className="flex items-center gap-2 font-bold text-purple-300 text-sm">
           <AlertTriangle size={16} />
           <span>Detoxify External Pretrained Baseline Footnote</span>
@@ -49,7 +49,7 @@ export const ResearchLimitations: React.FC = () => {
 
       {/* Key Limitations Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200 flex items-center gap-1.5">
             <Scissors size={14} className="text-amber-400" />
             1. 128-Token Head Truncation
@@ -60,9 +60,9 @@ export const ResearchLimitations: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200 flex items-center gap-1.5">
-            <Layers size={14} className="text-cyan-400" />
+            <Layers size={14} className="text-blue-400" />
             2. Single-Seed Serving (Seed 42)
           </span>
           <p className="text-slate-400 leading-relaxed text-[11px]">
@@ -70,7 +70,7 @@ export const ResearchLimitations: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200 flex items-center gap-1.5">
             <HelpCircle size={14} className="text-rose-400" />
             3. Extreme Threat Sparsity
@@ -83,14 +83,14 @@ export const ResearchLimitations: React.FC = () => {
       </div>
 
       {/* Full Extracted Markdown from Model Reports */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-3">
+      <div className="panel p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <FileText size={16} className="text-emerald-400" />
+          <FileText size={15} className="text-blue-400" />
           <h4 className="text-sm font-semibold text-slate-200">
             Formal Limitations Section (From reports/3_distilroberta/model_report.md)
           </h4>
         </div>
-        <div className="prose prose-invert prose-slate max-w-none text-xs leading-relaxed max-h-80 overflow-y-auto p-4 bg-slate-950/60 rounded-lg border border-slate-800">
+        <div className="prose prose-invert prose-slate max-w-none text-xs leading-relaxed max-h-80 overflow-y-auto p-4 bg-dark-950/80 rounded-lg border border-slate-800/80">
           <ReactMarkdown>{data?.distilroberta_limitations_markdown || 'No markdown extracted.'}</ReactMarkdown>
         </div>
       </div>

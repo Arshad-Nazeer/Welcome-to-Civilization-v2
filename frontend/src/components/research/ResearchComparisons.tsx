@@ -31,10 +31,10 @@ export const ResearchComparisons: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div>
-          <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-            <Scale className="text-cyan-400" size={20} />
+          <h3 className="text-base font-semibold text-slate-100 flex items-center gap-2">
+            <Scale className="text-blue-400" size={18} />
             Statistical Significance Testing (Paired Bootstrap)
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
@@ -42,12 +42,12 @@ export const ResearchComparisons: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs">
+        <div className="inline-flex items-center bg-dark-900 border border-slate-800 rounded-lg p-0.5 text-xs">
           <button
             onClick={() => setActiveComparison('vs_2b')}
             className={`px-3 py-1.5 rounded-md font-medium transition-all ${
               activeComparison === 'vs_2b'
-                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -57,7 +57,7 @@ export const ResearchComparisons: React.FC = () => {
             onClick={() => setActiveComparison('vs_detox')}
             className={`px-3 py-1.5 rounded-md font-medium transition-all ${
               activeComparison === 'vs_detox'
-                ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -68,15 +68,15 @@ export const ResearchComparisons: React.FC = () => {
 
       {/* Comparison Context Banner */}
       {activeComparison === 'vs_2b' ? (
-        <div className="p-4 rounded-xl bg-cyan-950/20 border border-cyan-500/30 text-xs text-cyan-200 space-y-1">
-          <span className="font-semibold text-cyan-300">In-Domain Head-to-Head: DistilRoBERTa vs BiGRU+Attention v2</span>
-          <p className="text-[11px] text-cyan-300/80 leading-relaxed">
+        <div className="p-4 rounded-xl bg-dark-900/90 border border-slate-800 text-xs text-slate-300 space-y-1 shadow-panel">
+          <span className="font-semibold text-blue-400">In-Domain Head-to-Head: DistilRoBERTa vs BiGRU+Attention v2</span>
+          <p className="text-[11px] text-slate-400 leading-relaxed">
             Evaluates whether DistilRoBERTa significantly improves upon the best recurrent architecture trained on identical zero-leakage splits. 
-            Positive delta (<span className="text-emerald-400 font-mono">+Δ</span>) indicates DistilRoBERTa superiority.
+            Positive delta (<span className="text-blue-400 font-mono">+Δ</span>) indicates DistilRoBERTa superiority.
           </p>
         </div>
       ) : (
-        <div className="p-4 rounded-xl bg-purple-950/20 border border-purple-500/30 text-xs text-purple-200 space-y-1">
+        <div className="p-4 rounded-xl bg-purple-950/20 border border-purple-500/30 text-xs text-purple-200 space-y-1 shadow-panel">
           <span className="font-semibold text-purple-300 flex items-center gap-1.5">
             <AlertTriangle size={14} />
             External Baseline Comparison: DistilRoBERTa vs Detoxify (Unitary AI)
@@ -88,7 +88,7 @@ export const ResearchComparisons: React.FC = () => {
       )}
 
       {/* Significance Table */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+      <div className="panel p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-semibold text-slate-200">
             Paired Bootstrap Hypothesis Results (B = 1000)
@@ -100,7 +100,7 @@ export const ResearchComparisons: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
+            <thead className="bg-dark-950/80 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
               <tr>
                 <th className="py-2.5 px-3">Evaluation Scope</th>
                 <th className="py-2.5 px-3">Metric</th>
@@ -117,7 +117,7 @@ export const ResearchComparisons: React.FC = () => {
                 const isPositive = delta > 0;
 
                 return (
-                  <tr key={idx} className="hover:bg-slate-800/40">
+                  <tr key={idx} className="hover:bg-dark-850/60 transition-colors">
                     <td className="py-2.5 px-3 font-sans font-medium text-slate-200">
                       {row.category}
                     </td>
@@ -125,7 +125,7 @@ export const ResearchComparisons: React.FC = () => {
                     <td className="py-2.5 px-3 font-bold">
                       <span
                         className={`inline-flex items-center gap-1 ${
-                          isPositive ? 'text-emerald-400' : delta < 0 ? 'text-rose-400' : 'text-slate-400'
+                          isPositive ? 'text-blue-400' : delta < 0 ? 'text-rose-400' : 'text-slate-400'
                         }`}
                       >
                         {isPositive ? (
@@ -147,11 +147,11 @@ export const ResearchComparisons: React.FC = () => {
                     </td>
                     <td className="py-2.5 px-3 font-sans">
                       {isSig ? (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-semibold font-mono">
                           Significant ({row.significance})
                         </span>
                       ) : (
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-dark-800 text-slate-400 border border-slate-700/60 font-mono">
                           ns (p ≥ 0.05)
                         </span>
                       )}

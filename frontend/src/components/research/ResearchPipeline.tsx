@@ -110,9 +110,9 @@ export const ResearchPipeline: React.FC = () => {
       title: 'Production Serving & Moderator API',
       subtitle: 'FastAPI Lifespan + MongoDB Atlas',
       icon: Server,
-      color: 'text-emerald-400',
-      borderColor: 'border-emerald-500/30',
-      bgColor: 'bg-emerald-950/20',
+      color: 'text-blue-400',
+      borderColor: 'border-blue-500/30',
+      bgColor: 'bg-dark-900',
       inputs: ['Incoming comment payload (<5000 chars)', 'policy.yaml + curse_words.txt'],
       outputs: ['Moderation Action (Allow / Flag / Hide / Remove)', '0-10 Severity Score', 'Word-level Censor'],
       details: [
@@ -131,8 +131,8 @@ export const ResearchPipeline: React.FC = () => {
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
       <div>
-        <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-          <Workflow className="text-cyan-400" size={20} />
+        <h3 className="text-base font-semibold text-slate-100 flex items-center gap-2">
+          <Workflow className="text-blue-400" size={18} />
           End-to-End System Pipeline & Lifecycle
         </h3>
         <p className="text-xs text-slate-400 mt-0.5">
@@ -152,13 +152,13 @@ export const ResearchPipeline: React.FC = () => {
               onClick={() => setSelectedStep(s.id)}
               className={`p-3 rounded-xl border text-left transition-all relative ${
                 isSelected
-                  ? `${s.bgColor} ${s.borderColor} shadow-lg ring-1 ring-cyan-500/30`
-                  : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                  ? 'bg-dark-900 border-blue-500/50 shadow-panel ring-1 ring-blue-500/20'
+                  : 'panel-subtle hover:border-slate-700'
               }`}
             >
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[10px] font-mono font-bold text-slate-400">{s.number}</span>
-                <Icon size={16} className={s.color} />
+                <Icon size={15} className={s.color} />
               </div>
               <h4 className={`text-xs font-semibold ${isSelected ? 'text-white' : 'text-slate-300'}`}>
                 {s.title}
@@ -170,27 +170,27 @@ export const ResearchPipeline: React.FC = () => {
       </div>
 
       {/* Detailed Step Inspector */}
-      <div className={`p-6 rounded-2xl border ${current.borderColor} ${current.bgColor} space-y-6`}>
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="panel p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
           <div className="flex items-center gap-3">
-            <div className={`p-2.5 rounded-xl bg-slate-900/80 border ${current.borderColor}`}>
-              <current.icon size={22} className={current.color} />
+            <div className="p-2.5 rounded-xl bg-dark-950 border border-slate-800">
+              <current.icon size={20} className={current.color} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800 text-slate-400">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-dark-950 border border-slate-800 text-slate-400">
                   PHASE {current.number}
                 </span>
-                <h4 className="text-base font-bold text-white">{current.title}</h4>
+                <h4 className="text-base font-semibold text-white">{current.title}</h4>
               </div>
-              <p className="text-xs text-slate-300 mt-0.5">{current.subtitle}</p>
+              <p className="text-xs text-slate-400 mt-0.5">{current.subtitle}</p>
             </div>
           </div>
         </div>
 
         {/* Inputs vs Outputs */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 space-y-2">
+          <div className="panel-subtle p-4 space-y-2">
             <span className="text-[11px] font-mono uppercase text-slate-400 font-semibold flex items-center gap-1.5">
               <ArrowRight size={13} className="text-blue-400" />
               Artifact Inputs
@@ -205,16 +205,16 @@ export const ResearchPipeline: React.FC = () => {
             </ul>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 space-y-2">
+          <div className="panel-subtle p-4 space-y-2">
             <span className="text-[11px] font-mono uppercase text-slate-400 font-semibold flex items-center gap-1.5">
-              <CheckCircle2 size={13} className="text-emerald-400" />
+              <CheckCircle2 size={13} className="text-blue-400" />
               Produced Artifacts & Guarantees
             </span>
             <ul className="space-y-1.5 text-xs text-slate-300">
               {current.outputs.map((out, idx) => (
                 <li key={idx} className="flex items-start gap-2">
-                  <span className="text-emerald-500">•</span>
-                  <span className="text-emerald-200/90 font-medium">{out}</span>
+                  <span className="text-blue-400">•</span>
+                  <span className="text-slate-200 font-medium">{out}</span>
                 </li>
               ))}
             </ul>
@@ -222,14 +222,14 @@ export const ResearchPipeline: React.FC = () => {
         </div>
 
         {/* Core Principles */}
-        <div className="p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 space-y-2.5">
+        <div className="panel-subtle p-4 space-y-2.5">
           <span className="text-[11px] font-mono uppercase text-slate-400 font-semibold flex items-center gap-1.5">
             <FileCheck size={13} className="text-amber-400" />
             Engineering Details & Methodology
           </span>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {current.details.map((det, idx) => (
-              <div key={idx} className="p-3 rounded-lg bg-slate-950/60 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+              <div key={idx} className="p-3 rounded-lg bg-dark-950/70 border border-slate-800/80 text-xs text-slate-300 leading-relaxed">
                 {det}
               </div>
             ))}
@@ -238,7 +238,7 @@ export const ResearchPipeline: React.FC = () => {
 
         {/* Code Snippet if applicable */}
         {current.codeSnippet && (
-          <div className="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 p-4 font-mono text-xs text-cyan-300">
+          <div className="rounded-lg overflow-hidden border border-slate-800/80 bg-dark-950 p-4 font-mono text-xs text-blue-300">
             <span className="text-[10px] text-slate-500 block mb-1 uppercase tracking-wider">
               Implementation Signature
             </span>

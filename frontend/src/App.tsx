@@ -104,7 +104,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-[#07090e] text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       {/* Sticky Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -113,7 +113,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeTab === 'moderate' ? (
           <ModerateTab
             comments={comments}
@@ -136,19 +136,22 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950/80 py-6 text-xs text-slate-500">
+      <footer className="border-t border-white/[0.06] bg-[#07090e] py-6 text-xs text-slate-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-400">Welcome to Civilization v2</span>
-            <span>•</span>
-            <span>Multi-Label Jigsaw Toxicity Moderation Platform</span>
+            <span className="font-semibold text-slate-300 tracking-tight">Welcome to Civilization</span>
+            <span className="text-slate-600">/</span>
+            <span className="text-slate-400">Production Toxicity Moderation Pipeline</span>
           </div>
-          <div className="flex items-center gap-4 text-slate-500 text-[11px] font-mono">
-            <span>FastAPI Backend</span>
-            <span>•</span>
+          <div className="flex items-center gap-3 text-slate-400 text-[11px] font-mono">
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              FastAPI
+            </span>
+            <span className="text-slate-700">•</span>
             <span>MongoDB Atlas</span>
-            <span>•</span>
-            <span>PyTorch 2.6 CUDA</span>
+            <span className="text-slate-700">•</span>
+            <span>DistilRoBERTa Serving</span>
           </div>
         </div>
       </footer>

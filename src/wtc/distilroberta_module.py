@@ -15,7 +15,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import Sampler
-from transformers import AutoModel, AutoTokenizer
+from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 
 class DistilRobertaClassificationHead(nn.Module):
@@ -62,9 +62,17 @@ class DistilRobertaForMultilabel(nn.Module):
         pretrained_name: str = "distilroberta-base",
         num_classes: int = 6,
         dropout: float = 0.1,
+        load_pretrained_weights: bool = True,
+        config_source: str | None = None,
     ) -> None:
         super().__init__()
-        self.roberta = AutoModel.from_pretrained(pretrained_name)
+        if load_pretrained_weights:
+            self.roberta = AutoModel.from_pretrained(pretrained_name)
+        else:
+            # Inference with fine-tuned checkpoint: construct architecture from config only
+            # so we don't download/load ~330MB base weights before overwriting them.
+            cfg = AutoConfig.from_pretrained(config_source or pretrained_name)
+            self.roberta = AutoModel.from_config(cfg)
         hidden_size = self.roberta.config.hidden_size
         self.classifier = DistilRobertaClassificationHead(
             hidden_size=hidden_size,

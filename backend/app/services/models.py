@@ -56,19 +56,40 @@ _MODEL_STATUSES: dict[str, dict[str, Any]] = {}
 _STARTUP_TIME = time.time()
 
 
+def get_enabled_model_ids() -> set[str]:
+    """Return enabled model IDs from ENABLED_MODELS env var, defaulting to all models."""
+    import os
+    raw = os.getenv("ENABLED_MODELS", "").strip()
+    if not raw:
+        return set(SUPPORTED_MODELS.keys())
+    return {m.strip() for m in raw.split(",") if m.strip()}
+
+
 def initialize_models() -> None:
-    """Load each model once at startup into memory with isolated try/except."""
+    """Load each enabled model once at startup into memory with isolated try/except."""
     global _MODERATOR_INSTANCES, _MODEL_STATUSES
     logger.info("Initializing moderation models from %s...", settings.REPO_ROOT_PATH / "models")
 
     from wtc.inference import Moderator
     import torch
 
+    enabled_ids = get_enabled_model_ids()
     has_cuda = torch.cuda.is_available()
     device_name = torch.cuda.get_device_name(0) if has_cuda else "CPU"
-    logger.info("Hardware acceleration: CUDA=%s (%s)", has_cuda, device_name)
+    logger.info("Hardware acceleration: CUDA=%s (%s) | Enabled models: %s", has_cuda, device_name, sorted(enabled_ids))
 
     for model_id, info in SUPPORTED_MODELS.items():
+        if model_id not in enabled_ids:
+            logger.info("Skipping model [%s] (disabled via ENABLED_MODELS).", model_id)
+            _MODEL_STATUSES[model_id] = {
+                "available": False,
+                "device": "disabled",
+                "load_time_sec": 0.0,
+                "error_message": "Disabled in this deployment via ENABLED_MODELS.",
+                "thresholds": {},
+            }
+            continue
+
         t0 = time.perf_counter()
         try:
             logger.info("Loading model [%s] (%s)...", model_id, info["name"])

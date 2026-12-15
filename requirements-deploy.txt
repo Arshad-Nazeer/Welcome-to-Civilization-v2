@@ -1,0 +1,25 @@
+# Minimal production inference dependencies for Welcome to Civilization backend.
+# Install PyTorch CPU separately via:
+#   pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+
+fastapi==0.115.8
+uvicorn[standard]==0.34.0
+motor==3.7.0
+pymongo==4.11.1
+pydantic==2.10.6
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+dnspython==2.7.0
+pyyaml==6.0.2
+
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.2
+joblib==1.6.0
+
+transformers==5.20.2
+safetensors==0.8.0
+tokenizers==0.23.3
+detoxify==0.5.4
+huggingface-hub==2.2.0

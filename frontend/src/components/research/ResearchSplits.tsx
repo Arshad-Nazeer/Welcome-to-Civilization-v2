@@ -46,53 +46,53 @@ export const ResearchSplits: React.FC = () => {
 
       {/* Top Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60">
-          <span className="text-[11px] font-mono uppercase text-slate-400 flex items-center gap-1.5">
-            <Layers size={13} className="text-indigo-400" />
+        <div className="p-4 rounded-xl border border-slate-800 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+            <Layers size={13} className="text-slate-400" />
             Split Version
           </span>
           <p className="text-lg font-bold font-mono text-slate-100 mt-1">
             {manifest.split_version || 'v2_near_dup'}
           </p>
-          <span className="text-[10px] text-slate-500 font-mono">Seed: {manifest.seed || 42}</span>
+          <span className="text-[10px] text-slate-500 font-mono mt-1 block">Seed: {manifest.seed || 42}</span>
         </div>
 
-        <div className="p-4 rounded-xl border border-emerald-900/30 bg-emerald-950/10">
-          <span className="text-[11px] font-mono uppercase text-emerald-400 flex items-center gap-1.5">
-            <ShieldCheck size={13} className="text-emerald-400" />
+        <div className="p-4 rounded-xl border border-blue-500/20 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
+            <ShieldCheck size={13} className="text-blue-400" />
             Leakage Prevention
           </span>
-          <p className="text-lg font-bold font-mono text-emerald-300 mt-1">
+          <p className="text-lg font-bold font-mono text-slate-100 mt-1">
             0% Cross-Split
           </p>
-          <span className="text-[10px] text-emerald-500/80">Group-level assignment</span>
+          <span className="text-[10px] text-blue-400/80 font-mono mt-1 block">Group-level assignment</span>
         </div>
 
-        <div className="p-4 rounded-xl border border-cyan-900/30 bg-cyan-950/10">
-          <span className="text-[11px] font-mono uppercase text-cyan-400 flex items-center gap-1.5">
-            <Hash size={13} className="text-cyan-400" />
+        <div className="p-4 rounded-xl border border-indigo-500/20 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-indigo-400 flex items-center gap-1.5">
+            <Hash size={13} className="text-indigo-400" />
             MinHash LSH Jaccard
           </span>
-          <p className="text-lg font-bold font-mono text-cyan-300 mt-1">
+          <p className="text-lg font-bold font-mono text-slate-100 mt-1">
             ≥ {nearDup.threshold || 0.8}
           </p>
-          <span className="text-[10px] text-cyan-500/80">Char 5-grams (128 perms)</span>
+          <span className="text-[10px] text-indigo-400/80 font-mono mt-1 block">Char 5-grams (128 perms)</span>
         </div>
 
-        <div className="p-4 rounded-xl border border-purple-900/30 bg-purple-950/10">
-          <span className="text-[11px] font-mono uppercase text-purple-400 flex items-center gap-1.5">
-            <CheckCircle size={13} className="text-purple-400" />
+        <div className="p-4 rounded-xl border border-violet-500/20 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-violet-400 flex items-center gap-1.5">
+            <CheckCircle size={13} className="text-violet-400" />
             Parquet Checksum
           </span>
-          <p className="text-xs font-mono text-purple-300 mt-2 truncate" title={manifest.processed_parquet_sha256}>
+          <p className="text-xs font-mono text-violet-300 mt-2 truncate" title={manifest.processed_parquet_sha256}>
             {manifest.processed_parquet_sha256 ? `${manifest.processed_parquet_sha256.slice(0, 12)}...` : '0cba21f7...'}
           </p>
-          <span className="text-[10px] text-purple-500/80">SHA-256 Verified</span>
+          <span className="text-[10px] text-violet-400/80 font-mono mt-1 block">SHA-256 Verified</span>
         </div>
       </div>
 
       {/* 3-Way Split Distribution Table */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+      <div className="panel p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-semibold text-slate-200">
             Split Positive Rates & Count Parity
@@ -104,7 +104,7 @@ export const ResearchSplits: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
+            <thead className="bg-dark-950/80 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
               <tr>
                 <th className="py-2.5 px-3">Toxicity Category</th>
                 <th className="py-2.5 px-3">Train Pos (N)</th>
@@ -128,18 +128,18 @@ export const ResearchSplits: React.FC = () => {
                 const maxDiff = Math.max(Math.abs(trRate - valRate), Math.abs(trRate - teRate));
 
                 return (
-                  <tr key={lbl} className="hover:bg-slate-800/40">
+                  <tr key={lbl} className="hover:bg-dark-850/60 transition-colors">
                     <td className="py-2.5 px-3 font-sans font-medium text-slate-200 capitalize">
                       {lbl.replace('_', ' ')}
                     </td>
                     <td className="py-2.5 px-3 text-slate-300">{trCount.toLocaleString()}</td>
-                    <td className="py-2.5 px-3 text-emerald-400">{trRate.toFixed(3)}%</td>
+                    <td className="py-2.5 px-3 text-blue-400">{trRate.toFixed(3)}%</td>
                     <td className="py-2.5 px-3 text-slate-300">{valCount.toLocaleString()}</td>
                     <td className="py-2.5 px-3 text-cyan-400">{valRate.toFixed(3)}%</td>
                     <td className="py-2.5 px-3 text-slate-300">{teCount.toLocaleString()}</td>
-                    <td className="py-2.5 px-3 text-purple-400">{teRate.toFixed(3)}%</td>
+                    <td className="py-2.5 px-3 text-violet-400">{teRate.toFixed(3)}%</td>
                     <td className="py-2.5 px-3 text-slate-400 font-sans">
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">
                         ±{maxDiff.toFixed(3)}%
                       </span>
                     </td>
@@ -153,7 +153,7 @@ export const ResearchSplits: React.FC = () => {
 
       {/* Methodology Section */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200">1. MinHash LSH Grouping</span>
           <p className="text-slate-400 leading-relaxed text-[11px]">
             {methodology.leakage_prevention ||
@@ -161,7 +161,7 @@ export const ResearchSplits: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200">2. Casing Preservation</span>
           <p className="text-slate-400 leading-relaxed text-[11px]">
             {methodology.casing ||
@@ -169,7 +169,7 @@ export const ResearchSplits: React.FC = () => {
           </p>
         </div>
 
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200">3. Stratification Guarantee</span>
           <p className="text-slate-400 leading-relaxed text-[11px]">
             {methodology.strategy ||
@@ -179,12 +179,12 @@ export const ResearchSplits: React.FC = () => {
       </div>
 
       {/* Toggle Data Dictionary */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
+      <div className="panel p-4">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-slate-200">DATA_DICTIONARY.md Reference</span>
           <button
             onClick={() => setShowDataDict(!showDataDict)}
-            className="text-xs font-mono text-cyan-400 hover:text-cyan-300 underline"
+            className="text-xs font-mono text-blue-400 hover:text-blue-300 underline"
           >
             {showDataDict ? 'Hide Data Dictionary' : 'View Full Data Dictionary'}
           </button>

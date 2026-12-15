@@ -1,0 +1,50 @@
+# Keep Docker build context lean (~18 MB without local model binaries, or ~400 MB if bundled)
+.git
+.gitignore
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.vscode
+.idea
+
+# Local backups, training data, notebooks, and logs
+backup_*
+data/raw
+data/processed
+data/splits/train_idx.json
+data/splits/val_idx.json
+data/splits/test_idx.json
+data/splits/v1_exact_dup
+external
+logs
+notebooks
+predictions
+research
+runs
+scripts
+tests
+*.md
+!DATA_DICTIONARY.md
+
+# Frontend is deployed separately on Vercel
+frontend
+
+# Secrets
+.env
+backend/.env
+*.key
+*.pem
+kaggle.json
+huggingface_token.txt
+*_token.txt
+
+# Redundant training checkpoints & smoke outputs (never needed for inference)
+models/3_distilroberta/last.pt
+models/3_distilroberta/best_model.pt
+models/2b_bigru_attn_v2/best.pt
+models/2b_bigru_attn_v2/embedding_cache.npy
+models/2_bigru_attn/*.pt
+models/2_bigru_attn/*.npy
+models/3_distilroberta_smoke
+visualizations/3_distilroberta_smoke

@@ -14,7 +14,7 @@ import { CensoredText } from './CensoredText';
 import {
   Send,
   Loader2,
-  Sparkles,
+  Shield,
   ToggleLeft,
   ToggleRight,
   AlertCircle,
@@ -40,18 +40,18 @@ interface ModerateTabProps {
 }
 
 const MODEL_TAB_IDS = [
-  { id: 'overview', name: 'Overview Matrix', short: 'Overview' },
+  { id: 'overview', name: 'Comparative Matrix', short: 'Overview' },
   { id: '3_distilroberta', name: 'Model 3: DistilRoBERTa', short: 'DistilRoBERTa' },
   { id: '2b_bigru_attn_v2', name: 'Model 2b: BiGRU + Attn', short: 'BiGRU v2' },
   { id: '1_tfidf_lr', name: 'Model 1: TF-IDF + LR', short: 'TF-IDF' },
-  { id: 'detoxify', name: 'Detoxify (External Pretrained)', short: 'Detoxify' },
+  { id: 'detoxify', name: 'Detoxify (Baseline)', short: 'Detoxify' },
 ];
 
 const PRESET_COMMENTS = [
   { label: 'Benign Comment', text: 'Thank you for explaining the article structure. I appreciate your thoughtful feedback!' },
   { label: 'Overt Insult', text: 'You are an absolute idiot and completely incompetent. Get off Wikipedia.' },
   { label: 'Severe Threat', text: 'I know where you live and I am going to find you and kill you.' },
-  { label: 'Compound / Masked Profanity', text: 'What the f*ck is wrong with you, you dumb a$$hole and bitch.' },
+  { label: 'Masked Profanity', text: 'What the f*ck is wrong with you, you dumb a$$hole and bitch.' },
 ];
 
 export const ModerateTab: React.FC<ModerateTabProps> = ({
@@ -103,37 +103,37 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
   };
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="space-y-8">
       {/* Input Moderation Form */}
-      <section className="glass-panel p-6 rounded-2xl shadow-xl space-y-4">
+      <section className="panel rounded-xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-              <Sparkles className="text-emerald-400" size={18} />
-              Real-Time Content Moderation
+            <h2 className="text-base font-semibold text-white tracking-tight flex items-center gap-2">
+              <Shield className="text-blue-400" size={17} />
+              Real-Time Content Moderation Console
             </h2>
-            <p className="text-xs text-slate-400">
-              Submit text to evaluate across all 4 machine learning models and policy thresholds.
+            <p className="text-xs text-slate-400 mt-0.5">
+              Evaluate comments across 4 fine-tuned architectures under calibrated policy thresholds.
             </p>
           </div>
 
           {/* Global Profanity Censor Toggle */}
-          <div className="flex items-center gap-2 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800">
-            <span className="text-xs text-slate-300 font-medium">Censor profanity:</span>
+          <div className="flex items-center gap-2 bg-[#090c13] px-3 py-1.5 rounded-lg border border-white/[0.07]">
+            <span className="text-xs text-slate-400 font-medium">Mask Profanity:</span>
             <button
               type="button"
               onClick={onToggleGlobalCensor}
-              className="flex items-center text-xs font-semibold cursor-pointer"
+              className="flex items-center text-xs font-medium cursor-pointer"
             >
               {globalCensor ? (
-                <span className="flex items-center gap-1 text-emerald-400">
-                  <ToggleRight size={22} />
-                  <span>ON</span>
+                <span className="flex items-center gap-1.5 text-blue-400">
+                  <ToggleRight size={20} />
+                  <span className="font-mono text-[11px]">ON</span>
                 </span>
               ) : (
-                <span className="flex items-center gap-1 text-slate-500">
-                  <ToggleLeft size={22} />
-                  <span>OFF</span>
+                <span className="flex items-center gap-1.5 text-slate-500">
+                  <ToggleLeft size={20} />
+                  <span className="font-mono text-[11px]">OFF</span>
                 </span>
               )}
             </button>
@@ -148,10 +148,10 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
               onChange={(e) => setInputText(e.target.value)}
               placeholder="Paste or type a user comment to test toxicity detection (up to 5,000 characters)..."
               rows={4}
-              className="w-full bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500 transition-all font-sans resize-y"
+              className="w-full bg-[#07090e] border border-white/[0.08] rounded-lg p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500/60 focus:ring-1 focus:ring-blue-500/20 transition-all font-sans resize-y"
             />
             {/* Character counter */}
-            <div className="absolute right-3 bottom-3 text-[11px] font-mono text-slate-500 bg-slate-900/80 px-2 py-0.5 rounded border border-slate-800">
+            <div className="absolute right-3 bottom-3 text-[11px] font-mono text-slate-500 bg-[#0c0f17] px-2 py-0.5 rounded border border-white/[0.06]">
               <span className={isOverLimit ? 'text-rose-400 font-bold' : ''}>
                 {charCount}
               </span>
@@ -161,13 +161,13 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
 
           {/* Quick Preset Buttons */}
           <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-            <span className="text-slate-500 text-[11px]">Test examples:</span>
+            <span className="text-slate-500 text-[11px] font-medium">Test Examples:</span>
             {PRESET_COMMENTS.map((preset, idx) => (
               <button
                 key={idx}
                 type="button"
                 onClick={() => handlePresetClick(preset.text)}
-                className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700 transition-colors"
+                className="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-slate-400 hover:text-white hover:border-white/[0.15] hover:bg-white/[0.06] transition-colors"
               >
                 {preset.label}
               </button>
@@ -176,7 +176,7 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
 
           {/* Error Banner */}
           {errorMessage && (
-            <div className="p-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
+            <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs flex items-center gap-2">
               <AlertCircle size={16} className="shrink-0 text-rose-400" />
               <span>{errorMessage}</span>
             </div>
@@ -190,16 +190,16 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
             <button
               type="submit"
               disabled={!canSubmit}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md shadow-emerald-500/20"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm shadow-blue-900/30 cursor-pointer"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" />
+                  <Loader2 size={15} className="animate-spin" />
                   <span>Evaluating Models...</span>
                 </>
               ) : (
                 <>
-                  <Send size={16} />
+                  <Send size={14} />
                   <span>Predict Toxicity</span>
                 </>
               )}
@@ -210,21 +210,21 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
 
       {/* Latest Evaluation Result */}
       {latestResult && (
-        <section className="glass-panel p-6 rounded-2xl shadow-xl space-y-6 animate-fadeIn">
+        <section className="panel rounded-xl p-6 space-y-6 animate-fadeIn">
           {/* Headline Recommendation Card */}
-          <div className="p-5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
+          <div className="p-5 rounded-xl bg-[#080b11] border border-white/[0.07] space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-white/[0.07]">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs uppercase font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold">
+                  <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/25 font-semibold">
                     Headline Recommendation (Model 3 Serving)
                   </span>
                   <span className="text-xs text-slate-500 font-mono">
                     ID: {latestResult.id}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-slate-100 mt-1">
-                  Overall Decision: {latestResult.headline.action}
+                <h3 className="text-base font-semibold text-white mt-1.5 tracking-tight">
+                  Policy Verdict: {latestResult.headline.action}
                 </h3>
               </div>
 
@@ -237,8 +237,10 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
             </div>
 
             {/* Input Echo with Word-level Censor Toggle */}
-            <div className="p-3.5 rounded-lg bg-slate-950/80 border border-slate-800 text-sm">
-              <span className="text-xs text-slate-500 block mb-1">Original Comment Input:</span>
+            <div className="p-3.5 rounded-lg bg-[#0c0f17] border border-white/[0.06] text-sm">
+              <span className="text-[11px] uppercase font-mono text-slate-500 block mb-1">
+                Comment Input Preview:
+              </span>
               <CensoredText
                 segments={latestResult.censored_segments}
                 originalText={latestResult.original_text}
@@ -249,9 +251,9 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
 
             {/* Headline Reasoning */}
             {latestResult.headline.reasoning?.length > 0 && (
-              <div className="p-3.5 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs space-y-1.5">
-                <div className="flex items-center gap-1.5 font-semibold text-slate-300">
-                  <Info size={14} className="text-emerald-400" />
+              <div className="p-3.5 rounded-lg bg-[#0c0f17] border border-white/[0.06] text-xs space-y-1.5">
+                <div className="flex items-center gap-1.5 font-medium text-slate-300">
+                  <Info size={14} className="text-blue-400" />
                   <span>Policy Rule Reasoning:</span>
                 </div>
                 <ul className="list-disc pl-5 space-y-1 text-slate-400 font-sans">
@@ -265,7 +267,7 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
 
           {/* Model Sub-Tabs Navigation */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-800">
+            <div className="flex items-center gap-1.5 p-1 bg-[#090c13] rounded-lg border border-white/[0.07] overflow-x-auto">
               {MODEL_TAB_IDS.map((tab) => {
                 const isActive = activeModelTab === tab.id;
                 const m = latestResult.models[tab.id];
@@ -275,27 +277,27 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
                   <button
                     key={tab.id}
                     onClick={() => setActiveModelTab(tab.id)}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs md:text-sm font-medium transition-all whitespace-nowrap ${
+                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                       isActive
-                        ? 'bg-slate-800 text-white border border-slate-700 shadow-sm'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
+                        ? 'bg-white/[0.10] text-white border border-white/[0.15] shadow-sm'
+                        : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
                     }`}
                   >
                     <span>{tab.name}</span>
                     {tab.id === 'detoxify' && (
-                      <span className="text-[10px] bg-purple-500/20 text-purple-300 px-1.5 py-0.2 rounded border border-purple-500/30">
+                      <span className="text-[10px] bg-purple-500/10 text-purple-300 px-1.5 py-0.2 rounded border border-purple-500/20 font-mono">
                         External
                       </span>
                     )}
                     {tab.id !== 'overview' && m && isAvail && (
                       <span
-                        className={`w-2 h-2 rounded-full ${
+                        className={`w-1.5 h-1.5 rounded-full ${
                           m.action_color === 'red'
                             ? 'bg-rose-500'
                             : m.action_color === 'orange'
-                            ? 'bg-amber-500'
+                            ? 'bg-orange-500'
                             : m.action_color === 'yellow'
-                            ? 'bg-yellow-500'
+                            ? 'bg-amber-500'
                             : 'bg-emerald-500'
                         }`}
                       />
@@ -324,8 +326,8 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
 
                 if (!m.available) {
                   return (
-                    <div className="p-8 rounded-xl bg-slate-900/60 border border-slate-800 text-center space-y-3">
-                      <AlertCircle size={32} className="mx-auto text-yellow-500" />
+                    <div className="p-8 rounded-xl bg-[#0c0f17] border border-white/[0.07] text-center space-y-3">
+                      <AlertCircle size={32} className="mx-auto text-amber-500" />
                       <h4 className="font-semibold text-slate-200 text-base">Model Unavailable</h4>
                       <p className="text-xs text-slate-400 max-w-md mx-auto">
                         {m.error_message || 'Artifacts or dependencies for this model could not be loaded.'}
@@ -339,13 +341,13 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
                 return (
                   <div className="space-y-6 animate-fadeIn">
                     {/* Model Header */}
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-900/60 border border-slate-800">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#0c0f17] border border-white/[0.07]">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-base text-slate-100">{m.model_name}</h4>
+                          <h4 className="font-semibold text-sm text-white tracking-tight">{m.model_name}</h4>
                           {activeModelTab === 'detoxify' && (
-                            <span className="text-[11px] font-semibold text-purple-400 bg-purple-500/15 border border-purple-500/30 px-2 py-0.5 rounded-full">
-                              External Pretrained Baseline (Unitary AI)
+                            <span className="text-[11px] font-medium text-purple-300 bg-purple-500/10 border border-purple-500/25 px-2 py-0.5 rounded-full">
+                              Unitary AI Pretrained Baseline
                             </span>
                           )}
                         </div>
@@ -361,11 +363,11 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
                     </div>
 
                     {/* Six Probability Bars */}
-                    <div className="space-y-2.5">
-                      <div className="text-xs font-semibold text-slate-300 font-mono flex items-center justify-between px-1">
-                        <span>Category Predictions & Thresholds</span>
-                        <span className="text-slate-500 font-normal">
-                          Dashed line indicates calibrated decision threshold
+                    <div className="space-y-2">
+                      <div className="text-[11px] font-mono text-slate-400 flex items-center justify-between px-1">
+                        <span className="uppercase tracking-wider font-semibold">Category Predictions & Telemetry</span>
+                        <span className="text-slate-500">
+                          White tick = calibrated threshold ($θ$)
                         </span>
                       </div>
 
@@ -382,20 +384,20 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
                     </div>
 
                     {/* Model Hardware Performance & Latency */}
-                    <div className="flex items-center justify-between p-3 rounded-lg bg-slate-950/70 border border-slate-800/80 text-xs text-slate-400">
+                    <div className="flex items-center justify-between p-3 rounded-lg bg-[#07090e] border border-white/[0.06] text-xs text-slate-400 font-mono">
                       <span className="flex items-center gap-1.5">
-                        <Cpu size={14} className="text-slate-400" />
-                        Inference Hardware: <strong className="text-slate-200 uppercase">{m.device}</strong>
+                        <Cpu size={13} className="text-slate-400" />
+                        Hardware: <strong className="text-slate-200 uppercase">{m.device}</strong>
                       </span>
-                      <span className="flex items-center gap-1.5 font-mono">
-                        <Zap size={14} className="text-amber-400" />
-                        Inference Latency: <strong className="text-slate-200">{m.execution_time_ms.toFixed(1)} ms</strong>
+                      <span className="flex items-center gap-1.5">
+                        <Zap size={13} className="text-amber-400" />
+                        Latency: <strong className="text-slate-200">{m.execution_time_ms.toFixed(1)} ms</strong>
                       </span>
                     </div>
 
                     {/* Reasoning Details */}
                     {m.reasoning && m.reasoning.length > 0 && (
-                      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs space-y-2">
+                      <div className="p-4 rounded-xl bg-[#0c0f17] border border-white/[0.06] text-xs space-y-1.5">
                         <span className="font-semibold text-slate-300">Policy Evaluation Reasoning:</span>
                         <ul className="list-disc pl-5 space-y-1 text-slate-400">
                           {m.reasoning.map((r, i) => (
@@ -413,7 +415,7 @@ export const ModerateTab: React.FC<ModerateTabProps> = ({
       )}
 
       {/* History Beneath Form */}
-      <section className="glass-panel p-6 rounded-2xl shadow-xl">
+      <section className="panel rounded-xl p-6">
         <CommentsHistory
           comments={comments}
           total={totalComments}

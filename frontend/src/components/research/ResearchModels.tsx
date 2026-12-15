@@ -34,7 +34,7 @@ export const ResearchModels: React.FC = () => {
       type: 'Transformer',
       device: 'CUDA (RTX 3060)',
       role: 'Headline Production Model',
-      tagColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
+      tagColor: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
       description:
         'Fine-tuned DistilRoBERTa with damped positive class weighting, layerwise learning rate decay, and log-odds bias initialization.',
     },
@@ -44,7 +44,7 @@ export const ResearchModels: React.FC = () => {
       type: 'Recurrent Neural Net',
       device: 'CUDA (RTX 3060)',
       role: 'Deep Learning Corroborator',
-      tagColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
+      tagColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
       description:
         'Bidirectional GRU with multi-head self-attention, spatial dropout, layer normalization, and gradient clipping to resolve v1 gradient instability.',
     },
@@ -54,7 +54,7 @@ export const ResearchModels: React.FC = () => {
       type: 'Linear Baseline',
       device: 'CPU',
       role: 'Ultra-fast Linear Baseline',
-      tagColor: 'bg-blue-500/20 text-blue-400 border-blue-500/30',
+      tagColor: 'bg-slate-800 text-slate-300 border-slate-700',
       description:
         'Word & character n-gram TF-IDF vectorizer (1-2 words, 2-6 chars) paired with OvR Logistic Regression using sublinear term-frequency scaling.',
     },
@@ -64,7 +64,7 @@ export const ResearchModels: React.FC = () => {
       type: 'External Baseline',
       device: 'CUDA (RTX 3060)',
       role: 'Pretrained Upper Bound',
-      tagColor: 'bg-purple-500/20 text-purple-400 border-purple-500/30',
+      tagColor: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
       description:
         'External off-the-shelf toxic comment classifier trained on the raw 2018 Kaggle set without near-duplicate deduplication.',
     },
@@ -76,8 +76,8 @@ export const ResearchModels: React.FC = () => {
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
       <div>
-        <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-          <Cpu className="text-emerald-400" size={20} />
+        <h3 className="text-base font-semibold text-slate-100 flex items-center gap-2">
+          <Cpu className="text-blue-400" size={18} />
           Model Architecture, Tuning & Ensembling
         </h3>
         <p className="text-xs text-slate-400 mt-0.5">
@@ -95,8 +95,8 @@ export const ResearchModels: React.FC = () => {
               onClick={() => setActiveModel(m.id)}
               className={`p-4 rounded-xl border text-left transition-all ${
                 isSelected
-                  ? 'bg-slate-900 border-emerald-500/50 shadow-lg ring-1 ring-emerald-500/30'
-                  : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                  ? 'bg-dark-900 border-blue-500/50 shadow-panel ring-1 ring-blue-500/20'
+                  : 'panel-subtle hover:border-slate-700'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
@@ -105,7 +105,7 @@ export const ResearchModels: React.FC = () => {
                 </span>
                 <span className="text-[10px] text-slate-500 font-mono">{m.device}</span>
               </div>
-              <h4 className="text-xs font-bold text-slate-100">{m.name}</h4>
+              <h4 className="text-xs font-semibold text-slate-100">{m.name}</h4>
               <p className="text-[10px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                 {m.description}
               </p>
@@ -115,18 +115,18 @@ export const ResearchModels: React.FC = () => {
       </div>
 
       {/* Selected Model Deep Dive Card */}
-      <div className="p-5 rounded-xl border border-slate-800 bg-slate-900/60 space-y-4">
+      <div className="panel p-5 space-y-4">
         <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
           <div>
-            <h4 className="text-sm font-bold text-white flex items-center gap-2">
+            <h4 className="text-sm font-semibold text-white flex items-center gap-2">
               <span>{modelsList.find((m) => m.id === activeModel)?.name}</span>
             </h4>
-            <span className="text-[11px] font-mono text-slate-400">
+            <span className="text-[11px] font-mono text-slate-500">
               Artifact: models/{activeModel}/meta.json
             </span>
           </div>
           {currentMeta.seed && (
-            <span className="text-xs font-mono text-slate-400 bg-slate-950 px-2 py-1 rounded border border-slate-800">
+            <span className="text-xs font-mono text-slate-400 bg-dark-950 px-2.5 py-1 rounded border border-slate-800">
               Random Seed: {currentMeta.seed}
             </span>
           )}
@@ -134,23 +134,23 @@ export const ResearchModels: React.FC = () => {
 
         {/* Hyperparameter / Config Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+          <div className="p-3 rounded-lg bg-dark-950/70 border border-slate-800/80">
             <span className="text-[10px] uppercase font-mono text-slate-500">Input Column</span>
             <p className="font-mono text-slate-200 mt-0.5">{currentMeta.input_column || 'text_clean'}</p>
           </div>
-          <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+          <div className="p-3 rounded-lg bg-dark-950/70 border border-slate-800/80">
             <span className="text-[10px] uppercase font-mono text-slate-500">Max Length</span>
             <p className="font-mono text-slate-200 mt-0.5">
               {currentMeta.config?.tokenizer?.max_len ? `${currentMeta.config.tokenizer.max_len} tokens` : 'Adaptive'}
             </p>
           </div>
-          <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+          <div className="p-3 rounded-lg bg-dark-950/70 border border-slate-800/80">
             <span className="text-[10px] uppercase font-mono text-slate-500">Optimizer / Loss</span>
             <p className="font-mono text-slate-200 mt-0.5">
               {currentMeta.config?.training?.optimizer?.toUpperCase() || 'AdamW'} (Weighted BCE)
             </p>
           </div>
-          <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
+          <div className="p-3 rounded-lg bg-dark-950/70 border border-slate-800/80">
             <span className="text-[10px] uppercase font-mono text-slate-500">Mixed Precision</span>
             <p className="font-mono text-slate-200 mt-0.5">
               {currentMeta.config?.training?.mixed_precision || 'fp32 / native'}
@@ -166,9 +166,9 @@ export const ResearchModels: React.FC = () => {
             </span>
             <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
               {Object.entries(currentMeta.optimal_thresholds).map(([lbl, thresh]: [string, any]) => (
-                <div key={lbl} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-center font-mono">
+                <div key={lbl} className="p-2.5 rounded-lg bg-dark-950/80 border border-slate-800/80 text-center font-mono">
                   <span className="text-[10px] text-slate-500 block capitalize">{lbl.replace('_', ' ')}</span>
-                  <span className="text-xs font-bold text-emerald-400">
+                  <span className="text-xs font-bold text-blue-400">
                     {typeof thresh === 'number' ? thresh.toFixed(2) : thresh}
                   </span>
                 </div>
@@ -179,18 +179,18 @@ export const ResearchModels: React.FC = () => {
       </div>
 
       {/* Optuna Hyperparameter Trials Section */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+      <div className="panel p-5 space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <h4 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
-              <Sliders size={16} className="text-cyan-400" />
+              <Sliders size={15} className="text-cyan-400" />
               DistilRoBERTa Optuna Hyperparameter Optimization (5 Trials)
             </h4>
             <p className="text-[11px] text-slate-400 mt-0.5">
               Bayesian optimization optimizing validation Macro PR-AUC on <code>3_distilroberta</code>.
             </p>
           </div>
-          <span className="text-xs text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-md font-mono flex items-center gap-1">
+          <span className="text-xs text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-1 rounded-md font-mono flex items-center gap-1.5 font-medium">
             <Award size={13} />
             Winner: Trial 4 (0.5996)
           </span>
@@ -198,7 +198,7 @@ export const ResearchModels: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
+            <thead className="bg-dark-950/80 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
               <tr>
                 <th className="py-2.5 px-3">Trial</th>
                 <th className="py-2.5 px-3">Val Macro PR-AUC</th>
@@ -217,17 +217,17 @@ export const ResearchModels: React.FC = () => {
                 return (
                   <tr
                     key={t.number}
-                    className={`hover:bg-slate-800/40 ${isWinner ? 'bg-emerald-500/10 font-semibold' : ''}`}
+                    className={`hover:bg-dark-850/60 transition-colors ${isWinner ? 'bg-blue-500/10 font-semibold' : ''}`}
                   >
                     <td className="py-2.5 px-3 text-slate-200 flex items-center gap-1.5 font-sans">
                       <span>Trial {t.number}</span>
                       {isWinner && (
-                        <span className="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
                           SELECTED
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 px-3 text-emerald-400 font-bold">
+                    <td className="py-2.5 px-3 text-blue-400 font-bold">
                       {typeof t.value === 'number' ? t.value.toFixed(4) : t.value}
                     </td>
                     <td className="py-2.5 px-3 text-slate-300">
@@ -245,7 +245,7 @@ export const ResearchModels: React.FC = () => {
                       {String(t.duration || '').replace('0 days ', '')}
                     </td>
                     <td className="py-2.5 px-3 text-slate-400 font-sans">
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-dark-800 border border-slate-700/60 text-slate-300">
                         {t.state}
                       </span>
                     </td>
@@ -260,7 +260,7 @@ export const ResearchModels: React.FC = () => {
       {/* Model 2 Setback & TF-IDF Blend Insight Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Model 2 vs 2b story */}
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200 flex items-center gap-1.5">
             <AlertCircle size={14} className="text-amber-400" />
             Model 2 Setback & Model 2b Resolution
@@ -273,15 +273,15 @@ export const ResearchModels: React.FC = () => {
         </div>
 
         {/* Blend analysis */}
-        <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 text-xs space-y-2">
+        <div className="panel-subtle p-4 text-xs space-y-2">
           <span className="font-semibold text-slate-200 flex items-center gap-1.5">
-            <Sparkles size={14} className="text-cyan-400" />
+            <Sparkles size={14} className="text-blue-400" />
             Linear Blend Analysis: TF-IDF + DistilRoBERTa
           </span>
           <p className="text-slate-400 leading-relaxed text-[11px]">
             Grid search evaluated ensembling Model 1 (TF-IDF) with Model 3 at various weights:
             <br />
-            Optimal blend weight: <code className="text-cyan-300 font-mono">α = {blend.best_alpha || '0.55'}</code> yielding validation score <code className="text-emerald-400 font-mono">{blend.best_blend_val_score || '0.7401'}</code> vs single seed <code className="text-slate-300 font-mono">{blend.best_single_val_macro_pr_auc || '0.7228'}</code> (+1.7%).
+            Optimal blend weight: <code className="text-cyan-300 font-mono">α = {blend.best_alpha || '0.55'}</code> yielding validation score <code className="text-blue-400 font-mono">{blend.best_blend_val_score || '0.7401'}</code> vs single seed <code className="text-slate-300 font-mono">{blend.best_single_val_macro_pr_auc || '0.7228'}</code> (+1.7%).
             For production serving, single-seed <code>3_distilroberta</code> is chosen to avoid dual-model CPU/GPU inference latency and cold-start overhead.
           </p>
         </div>

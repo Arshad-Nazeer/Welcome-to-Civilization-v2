@@ -17,7 +17,6 @@ export const CensoredText: React.FC<CensoredTextProps> = ({
   className = '',
 }) => {
   const isCensorActive = globalCensorEnabled !== undefined ? globalCensorEnabled : globalCensor;
-  // Track per-word reveal toggle state
   const [revealedIndices, setRevealedIndices] = useState<Record<number, boolean>>({});
 
   if (!isCensorActive || !segments || segments.length === 0) {
@@ -32,7 +31,7 @@ export const CensoredText: React.FC<CensoredTextProps> = ({
   };
 
   return (
-    <span className={`whitespace-pre-wrap ${className}`}>
+    <span className={`whitespace-pre-wrap leading-relaxed ${className}`}>
       {segments.map((seg, idx) => {
         if (!seg.censored) {
           return <React.Fragment key={idx}>{seg.text}</React.Fragment>;
@@ -46,8 +45,8 @@ export const CensoredText: React.FC<CensoredTextProps> = ({
               key={idx}
               type="button"
               onClick={() => toggleWord(idx)}
-              className="inline px-1 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono text-xs border border-rose-500/30 hover:bg-rose-500/30 transition-colors cursor-pointer"
-              title="Click to re-censor"
+              className="inline-block mx-0.5 px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-300 font-mono text-xs border border-rose-500/25 hover:bg-rose-500/20 transition-all cursor-pointer"
+              title="Click to conceal profanity"
             >
               {seg.text}
             </button>
@@ -59,10 +58,10 @@ export const CensoredText: React.FC<CensoredTextProps> = ({
             key={idx}
             type="button"
             onClick={() => toggleWord(idx)}
-            className="inline px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-xs border border-slate-700 hover:border-slate-500 hover:text-slate-200 transition-colors cursor-pointer select-none"
-            title="Click to reveal profanity"
+            className="inline-block mx-0.5 px-2 py-0.5 rounded bg-white/[0.08] text-slate-400 font-mono text-xs border border-white/[0.12] hover:border-white/[0.25] hover:text-slate-200 hover:bg-white/[0.12] transition-all cursor-pointer select-none"
+            title="Click to reveal masked profanity"
           >
-            {'*'.repeat(Math.max(seg.text.length, 4))}
+            {'•'.repeat(Math.max(seg.text.length, 4))}
           </button>
         );
       })}

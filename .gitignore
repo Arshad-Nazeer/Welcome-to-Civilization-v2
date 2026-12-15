@@ -88,6 +88,8 @@ desktop.ini
 
 # Credentials & secrets
 kaggle.json
+huggingface_token.txt
+*_token.txt
 *.key
 *.pem
 .env

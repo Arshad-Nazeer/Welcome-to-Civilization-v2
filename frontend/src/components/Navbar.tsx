@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Sparkles, Cpu, Database, BookOpen, Layers } from 'lucide-react';
+import { Shield, Cpu, Database, BookOpen, Layers } from 'lucide-react';
 import type { HealthResponse } from '../types/api';
 
 interface NavbarProps {
@@ -14,76 +14,74 @@ export const Navbar: React.FC<NavbarProps> = ({
   health,
 }) => {
   return (
-    <header className="sticky top-0 z-50 glass-panel border-b border-slate-800">
+    <header className="sticky top-0 z-50 bg-[#07090e]/85 backdrop-blur-md border-b border-white/[0.07]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 p-0.5 flex items-center justify-center shadow-lg shadow-emerald-500/20">
-            <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-              <Shield className="text-emerald-400" size={20} />
-            </div>
+          <div className="w-9 h-9 rounded-lg bg-[#111622] border border-white/[0.12] flex items-center justify-center text-blue-400 shadow-sm">
+            <Shield size={18} className="stroke-[2.2]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-bold tracking-tight text-white text-base md:text-lg">
+              <span className="font-semibold tracking-tight text-white text-base">
                 Welcome to Civilization
               </span>
-              <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 font-medium">
                 v2.0
               </span>
             </div>
-            <p className="text-xs text-slate-400 hidden sm:block">
+            <p className="text-[11px] text-slate-400 hidden sm:block tracking-normal">
               Multi-Label Toxicity Classification & Policy Engine
             </p>
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <nav className="flex items-center gap-1.5 p-1 bg-slate-900/90 rounded-xl border border-slate-800">
+        {/* Tab Navigation - Segmented Control */}
+        <nav className="flex items-center p-1 bg-[#0d1017] rounded-lg border border-white/[0.08]">
           <button
             onClick={() => onSelectTab('moderate')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all ${
               activeTab === 'moderate'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-white/[0.10] text-white border border-white/[0.15] shadow-sm'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
             }`}
           >
-            <Layers size={16} />
+            <Layers size={14} />
             <span>Moderate</span>
           </button>
           <button
             onClick={() => onSelectTab('research')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md text-xs font-medium transition-all ${
               activeTab === 'research'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-white/[0.10] text-white border border-white/[0.15] shadow-sm'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
             }`}
           >
-            <BookOpen size={16} />
+            <BookOpen size={14} />
             <span>Research</span>
           </button>
         </nav>
 
         {/* System Status Indicators */}
-        <div className="hidden lg:flex items-center gap-3 text-xs">
+        <div className="hidden lg:flex items-center gap-2.5 text-xs">
           {/* Models */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 text-slate-300">
-            <Sparkles size={13} className="text-emerald-400" />
-            <span>
-              Models: <strong className="text-slate-100">{health?.models_available ?? '4'}/{health?.total_models ?? '4'}</strong>
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0e121a] border border-white/[0.07] text-slate-300">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+            <span className="text-[11px]">
+              Serving: <strong className="text-white font-medium">Model 3 (DistilRoBERTa)</strong>
             </span>
           </div>
 
           {/* Hardware */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 text-slate-300">
-            <Cpu size={13} className={health?.gpu_available ? 'text-teal-400' : 'text-slate-400'} />
-            <span>{health?.gpu_available ? 'RTX 3060 (CUDA)' : 'CPU Mode'}</span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0e121a] border border-white/[0.07] text-slate-300">
+            <Cpu size={12} className={health?.gpu_available ? 'text-emerald-400' : 'text-slate-400'} />
+            <span className="text-[11px] font-mono">{health?.gpu_available ? 'RTX 3060 (CUDA)' : 'CPU Mode'}</span>
           </div>
 
           {/* Database */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-900/80 border border-slate-800 text-slate-300">
-            <Database size={13} className={health?.mongodb_connected ? 'text-emerald-400' : 'text-yellow-400'} />
-            <span>{health?.mongodb_connected ? 'MongoDB Atlas' : 'In-Memory Store'}</span>
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0e121a] border border-white/[0.07] text-slate-300">
+            <Database size={12} className={health?.mongodb_connected ? 'text-emerald-400' : 'text-amber-400'} />
+            <span className="text-[11px]">{health?.mongodb_connected ? 'Atlas Online' : 'In-Memory'}</span>
           </div>
         </div>
       </div>

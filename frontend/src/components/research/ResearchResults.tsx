@@ -44,10 +44,10 @@ export const ResearchResults: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header and Model Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
         <div>
-          <h3 className="text-lg font-bold text-slate-100 flex items-center gap-2">
-            <TrendingUp className="text-emerald-400" size={20} />
+          <h3 className="text-base font-semibold text-slate-100 flex items-center gap-2">
+            <TrendingUp className="text-blue-400" size={18} />
             Test Set Performance & Bootstrap Confidence Intervals
           </h3>
           <p className="text-xs text-slate-400 mt-0.5">
@@ -55,14 +55,14 @@ export const ResearchResults: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex bg-slate-900 border border-slate-800 rounded-lg p-1 text-xs">
+        <div className="inline-flex items-center bg-dark-900 border border-slate-800 rounded-lg p-0.5 text-xs">
           {models.map((m) => (
             <button
               key={m.id}
               onClick={() => setSelectedModel(m.id)}
               className={`px-3 py-1.5 rounded-md font-medium transition-all ${
                 selectedModel === m.id
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -74,50 +74,50 @@ export const ResearchResults: React.FC = () => {
 
       {/* Confidence Interval Top Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 rounded-xl border border-emerald-900/40 bg-emerald-950/10">
-          <span className="text-[11px] font-mono uppercase text-emerald-400">Macro F1 Score</span>
-          <p className="text-2xl font-bold font-mono text-emerald-300 mt-1">
+        <div className="p-4 rounded-xl border border-blue-500/20 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-blue-400">Macro F1 Score</span>
+          <p className="text-2xl font-bold font-mono text-slate-100 mt-1">
             {typeof overall.macro_f1 === 'number' ? overall.macro_f1.toFixed(4) : '--'}
           </p>
-          <span className="text-[10px] text-emerald-500/90 font-mono">
+          <span className="text-[10px] text-blue-400/80 font-mono mt-1 block">
             {overallCi.macro_f1_ci
               ? `95% CI: [${overallCi.macro_f1_ci[0].toFixed(4)}, ${overallCi.macro_f1_ci[1].toFixed(4)}]`
               : 'Bootstrap 95% CI'}
           </span>
         </div>
 
-        <div className="p-4 rounded-xl border border-cyan-900/40 bg-cyan-950/10">
-          <span className="text-[11px] font-mono uppercase text-cyan-400">Macro PR-AUC</span>
-          <p className="text-2xl font-bold font-mono text-cyan-300 mt-1">
+        <div className="p-4 rounded-xl border border-indigo-500/20 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-indigo-400">Macro PR-AUC</span>
+          <p className="text-2xl font-bold font-mono text-slate-100 mt-1">
             {typeof overall.macro_pr_auc === 'number' ? overall.macro_pr_auc.toFixed(4) : '--'}
           </p>
-          <span className="text-[10px] text-cyan-500/90 font-mono">
+          <span className="text-[10px] text-indigo-400/80 font-mono mt-1 block">
             {overallCi.macro_pr_auc_ci
               ? `95% CI: [${overallCi.macro_pr_auc_ci[0].toFixed(4)}, ${overallCi.macro_pr_auc_ci[1].toFixed(4)}]`
               : 'Bootstrap 95% CI'}
           </span>
         </div>
 
-        <div className="p-4 rounded-xl border border-blue-900/40 bg-blue-950/10">
-          <span className="text-[11px] font-mono uppercase text-blue-400">Mean ROC-AUC</span>
-          <p className="text-2xl font-bold font-mono text-blue-300 mt-1">
+        <div className="p-4 rounded-xl border border-cyan-500/20 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400">Mean ROC-AUC</span>
+          <p className="text-2xl font-bold font-mono text-slate-100 mt-1">
             {typeof overall.mean_roc_auc === 'number' ? overall.mean_roc_auc.toFixed(4) : '--'}
           </p>
-          <span className="text-[10px] text-blue-500/90 font-mono">
+          <span className="text-[10px] text-cyan-400/80 font-mono mt-1 block">
             {overallCi.mean_roc_auc_ci
               ? `95% CI: [${overallCi.mean_roc_auc_ci[0].toFixed(4)}, ${overallCi.mean_roc_auc_ci[1].toFixed(4)}]`
               : 'Bootstrap 95% CI'}
           </span>
         </div>
 
-        <div className="p-4 rounded-xl border border-purple-900/40 bg-purple-950/10">
-          <span className="text-[11px] font-mono uppercase text-purple-400">Exact Match Accuracy</span>
-          <p className="text-2xl font-bold font-mono text-purple-300 mt-1">
+        <div className="p-4 rounded-xl border border-violet-500/20 bg-dark-900/90 shadow-panel">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-violet-400">Exact Match Accuracy</span>
+          <p className="text-2xl font-bold font-mono text-slate-100 mt-1">
             {typeof overall.exact_match_ratio === 'number'
               ? `${(overall.exact_match_ratio * 100).toFixed(2)}%`
               : '--'}
           </p>
-          <span className="text-[10px] text-purple-500/90 font-mono">
+          <span className="text-[10px] text-violet-400/80 font-mono mt-1 block">
             {overallCi.exact_match_accuracy_ci
               ? `95% CI: [${(overallCi.exact_match_accuracy_ci[0] * 100).toFixed(2)}%, ${(overallCi.exact_match_accuracy_ci[1] * 100).toFixed(2)}%]`
               : 'Subset Exact Parity'}
@@ -126,20 +126,20 @@ export const ResearchResults: React.FC = () => {
       </div>
 
       {/* Per-Label Detailed Breakdown Table */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+      <div className="panel p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
-            <BarChart3 size={16} className="text-emerald-400" />
+            <BarChart3 size={15} className="text-blue-400" />
             Per-Label Metrics on Test Split ({selectedModel})
           </h4>
-          <span className="text-xs text-slate-400 font-mono">
+          <span className="text-xs text-slate-500 font-mono">
             Source: reports/model_comparison_per_label.csv
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-950 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
+            <thead className="bg-dark-950/80 text-slate-400 uppercase text-[10px] font-mono border-b border-slate-800">
               <tr>
                 <th className="py-2.5 px-3">Toxicity Label</th>
                 <th className="py-2.5 px-3">Support</th>
@@ -158,18 +158,18 @@ export const ResearchResults: React.FC = () => {
                 const f1Ci = detailed.f1_ci;
 
                 return (
-                  <tr key={row.label} className="hover:bg-slate-800/40">
+                  <tr key={row.label} className="hover:bg-dark-850/60 transition-colors">
                     <td className="py-2.5 px-3 font-sans font-medium text-slate-200 capitalize">
                       {row.label.replace('_', ' ')}
                     </td>
                     <td className="py-2.5 px-3 text-slate-400">{row.support}</td>
-                    <td className="py-2.5 px-3 text-amber-300 font-bold">
+                    <td className="py-2.5 px-3 text-amber-300 font-semibold">
                       {typeof row.threshold === 'number' ? row.threshold.toFixed(2) : row.threshold}
                     </td>
-                    <td className="py-2.5 px-3 text-emerald-400 font-bold">
+                    <td className="py-2.5 px-3 text-blue-400 font-bold">
                       <span>{typeof row.f1 === 'number' ? row.f1.toFixed(4) : row.f1}</span>
                       {f1Ci && (
-                        <span className="block text-[10px] text-emerald-500/80 font-normal">
+                        <span className="block text-[10px] text-slate-500 font-normal">
                           [{f1Ci[0].toFixed(3)}, {f1Ci[1].toFixed(3)}]
                         </span>
                       )}
@@ -180,7 +180,7 @@ export const ResearchResults: React.FC = () => {
                     <td className="py-2.5 px-3 text-slate-300">
                       {typeof row.recall === 'number' ? row.recall.toFixed(4) : row.recall}
                     </td>
-                    <td className="py-2.5 px-3 text-cyan-400 font-bold">
+                    <td className="py-2.5 px-3 text-cyan-400 font-semibold">
                       {typeof row.pr_auc === 'number' ? row.pr_auc.toFixed(4) : row.pr_auc}
                     </td>
                     <td className="py-2.5 px-3 text-slate-300">
@@ -201,10 +201,10 @@ export const ResearchResults: React.FC = () => {
 
       {/* Visualizations Gallery for Model */}
       {modelVis.length > 0 && (
-        <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-5 space-y-4">
+        <div className="panel p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h4 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
-              <ImageIcon size={16} className="text-cyan-400" />
+              <ImageIcon size={15} className="text-cyan-400" />
               Diagnostic Curves & Confusion Matrices ({modelVis.length} plots)
             </h4>
             <span className="text-xs text-slate-500 font-mono">
@@ -217,9 +217,9 @@ export const ResearchResults: React.FC = () => {
               <div
                 key={idx}
                 onClick={() => setPreviewImage(img.url)}
-                className="group cursor-pointer overflow-hidden rounded-xl border border-slate-800 bg-slate-950 hover:border-emerald-500/40 transition-all hover:shadow-lg"
+                className="group cursor-pointer overflow-hidden rounded-lg border border-slate-800/80 bg-dark-950 hover:border-blue-500/40 transition-all hover:shadow-panel"
               >
-                <div className="aspect-video flex items-center justify-center p-2 bg-slate-950">
+                <div className="aspect-video flex items-center justify-center p-2 bg-dark-950">
                   <img
                     src={img.url}
                     alt={img.title}
@@ -227,11 +227,11 @@ export const ResearchResults: React.FC = () => {
                     loading="lazy"
                   />
                 </div>
-                <div className="p-3 border-t border-slate-800/80 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-slate-200 group-hover:text-emerald-300 transition-colors truncate">
+                <div className="p-3 border-t border-slate-800/80 flex items-center justify-between bg-dark-900/40">
+                  <span className="text-xs font-medium text-slate-300 group-hover:text-blue-300 transition-colors truncate">
                     {img.title}
                   </span>
-                  <ExternalLink size={14} className="text-slate-500 group-hover:text-emerald-400 transition-colors shrink-0" />
+                  <ExternalLink size={13} className="text-slate-500 group-hover:text-blue-400 transition-colors shrink-0" />
                 </div>
               </div>
             ))}
@@ -242,17 +242,17 @@ export const ResearchResults: React.FC = () => {
       {/* Image Modal */}
       {previewImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 animate-fadeIn"
           onClick={() => setPreviewImage(null)}
         >
           <div
-            className="relative max-w-5xl max-h-[90vh] bg-slate-900 border border-slate-800 rounded-xl p-4 overflow-hidden"
+            className="relative max-w-5xl max-h-[90vh] bg-dark-900 border border-slate-800 rounded-xl p-4 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex justify-end pb-2">
               <button
                 onClick={() => setPreviewImage(null)}
-                className="text-xs font-mono text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded"
+                className="text-xs font-mono text-slate-400 hover:text-white px-2.5 py-1 bg-dark-800 hover:bg-dark-750 border border-slate-700/80 rounded transition-colors"
               >
                 Close [ESC]
               </button>

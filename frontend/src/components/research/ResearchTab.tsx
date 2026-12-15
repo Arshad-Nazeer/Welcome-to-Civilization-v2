@@ -39,19 +39,19 @@ export const ResearchTab: React.FC = () => {
     { id: 'overview', label: 'Benchmark', icon: Award },
     { id: 'eda', label: 'EDA & Findings', icon: BarChart2 },
     { id: 'splits', label: 'Deduplicated Splits', icon: GitFork },
-    { id: 'pipeline', label: 'Architecture Pipeline', icon: Workflow },
+    { id: 'pipeline', label: 'Pipeline Architecture', icon: Workflow },
     { id: 'models', label: 'Model Tuning', icon: Cpu },
     { id: 'results', label: 'Test Results (CIs)', icon: TrendingUp },
-    { id: 'comparisons', label: 'Significance Tests', icon: Scale },
+    { id: 'comparisons', label: 'Hypothesis Tests', icon: Scale },
     { id: 'imbalance', label: 'Imbalance & Policy', icon: AlertOctagon },
     { id: 'limitations', label: 'Limitations', icon: AlertTriangle },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Sub-navigation bar */}
-      <div className="overflow-x-auto pb-2 scrollbar-none">
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/80 border border-slate-800 w-max min-w-full">
+      {/* Sub-navigation bar - Clean Segmented Tabs */}
+      <div className="overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0c0f17] border border-white/[0.07] w-max min-w-full">
           {subTabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = subTab === tab.id;
@@ -60,13 +60,13 @@ export const ResearchTab: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setSubTab(tab.id as SubTab)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+                className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                    ? 'bg-white/[0.10] text-white border border-white/[0.14] shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
                 }`}
               >
-                <Icon size={14} className={isActive ? 'text-emerald-400' : 'text-slate-400'} />
+                <Icon size={13} className={isActive ? 'text-blue-400' : 'text-slate-500'} />
                 <span>{tab.label}</span>
               </button>
             );

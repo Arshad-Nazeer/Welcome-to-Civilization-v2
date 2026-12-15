@@ -219,15 +219,18 @@ class TransformerAdapter(BaseModelAdapter):
             pretrained_name = meta.get("config", {}).get("pretrained", "distilroberta-base")
             self.tokenizer = AutoTokenizer.from_pretrained(pretrained_name)
 
-        # 2. Build model architecture
+        # 2. Build model architecture from config only when checkpoint weights exist locally
         head_cfg = meta.get("config", {}).get("head", {})
         dropout = head_cfg.get("dropout", 0.1)
         pretrained_name = meta.get("config", {}).get("pretrained", "distilroberta-base")
+        local_config = model_dir / "config.json"
 
         self.model = DistilRobertaForMultilabel(
             pretrained_name=pretrained_name,
             num_classes=len(self.labels),
             dropout=dropout,
+            load_pretrained_weights=False,
+            config_source=str(model_dir) if local_config.exists() else None,
         )
 
         # 3. Load weights: try safetensors first, fallback to pt
