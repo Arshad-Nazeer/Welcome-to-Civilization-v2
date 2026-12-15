@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     One-step launcher for the live Vercel-connected backend:
     1. Ensures FastAPI (port 8000) is running locally (reuses existing instance if healthy).
@@ -18,7 +18,6 @@ $rootDir = $PSScriptRoot
 $pythonPath = Join-Path $rootDir ".venv\Scripts\python.exe"
 $frontendDir = Join-Path $rootDir "frontend"
 $vercelJsonPath = Join-Path $frontendDir "vercel.json"
-$tunnelLog = Join-Path $env:TEMP "wtc_tunnel.log"
 
 if (-not (Test-Path $pythonPath)) {
     Write-Host "Error: Python virtual environment not found at $pythonPath" -ForegroundColor Red
@@ -35,7 +34,7 @@ function Test-BackendHealthy {
 }
 
 Write-Host "==========================================================" -ForegroundColor Cyan
-Write-Host "  Welcome to Civilization — Live Backend + Tunnel Setup" -ForegroundColor Cyan
+Write-Host "  Welcome to Civilization - Live Backend + Tunnel Setup" -ForegroundColor Cyan
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 # 1. Start FastAPI backend if not already healthy
@@ -43,7 +42,7 @@ if (Test-BackendHealthy) {
     Write-Host "[1/4] FastAPI Backend is already running on http://127.0.0.1:8000" -ForegroundColor Green
 } else {
     Write-Host "[1/4] Starting FastAPI Backend on http://127.0.0.1:8000..." -ForegroundColor Yellow
-    $backendCmd = "cd '$rootDir'; `$Host.UI.RawUI.WindowTitle = 'WTC — FastAPI Backend (Port 8000)'; & '$pythonPath' -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000"
+    $backendCmd = "cd '$rootDir'; `$Host.UI.RawUI.WindowTitle = 'WTC - FastAPI Backend (Port 8000)'; & '$pythonPath' -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000"
     Start-Process powershell -ArgumentList "-NoExit", "-Command", $backendCmd
 
     $ready = $false
@@ -73,7 +72,7 @@ if (-not $cfCmd) {
 }
 $cfConfig = Join-Path $env:USERPROFILE ".cloudflared\config.yml"
 
-# Named tunnel mode (permanent hostname, no vercel.json update needed unless changed)
+# Named tunnel mode (permanent hostname)
 if (($TunnelName -or (Test-Path $cfConfig)) -and $Mode -ne "ssh" -and $cfCmd) {
     Write-Host "[2/4] Starting Cloudflare Named Tunnel..." -ForegroundColor Cyan
     if ($TunnelName) {
@@ -84,46 +83,80 @@ if (($TunnelName -or (Test-Path $cfConfig)) -and $Mode -ne "ssh" -and $cfCmd) {
     exit $LASTEXITCODE
 }
 
-# 2. Start tunnel process (SSH localhost.run by default, or cloudflared quick tunnel)
-$tunnelErr = Join-Path $env:TEMP "wtc_tunnel_err.log"
-if (Test-Path $tunnelLog) { Remove-Item $tunnelLog -Force -ErrorAction SilentlyContinue }
-if (Test-Path $tunnelErr) { Remove-Item $tunnelErr -Force -ErrorAction SilentlyContinue }
+# 2. Start tunnel process with direct stream reading (no file buffering)
+$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.UseShellExecute = $false
+$psi.RedirectStandardOutput = $true
+$psi.RedirectStandardError = $true
+$psi.CreateNoWindow = $true
 
-$tunnelProc = $null
-if ($Mode -eq "cloudflare" -and $cfCmd) {
+$useCloudflare = ($Mode -eq "cloudflare" -and $cfCmd)
+if ($useCloudflare) {
     Write-Host "[2/4] Starting Cloudflare Quick Tunnel -> http://127.0.0.1:8000..." -ForegroundColor Yellow
-    $tunnelProc = Start-Process -FilePath $cfCmd -ArgumentList "tunnel","--url","http://127.0.0.1:8000","--logfile",$tunnelLog -PassThru -NoNewWindow
+    $psi.FileName = $cfCmd
+    $psi.Arguments = "tunnel --url http://127.0.0.1:8000"
 } else {
     Write-Host "[2/4] Starting SSH HTTPS Tunnel (localhost.run) -> http://127.0.0.1:8000..." -ForegroundColor Yellow
-    $tunnelProc = Start-Process -FilePath "ssh.exe" -ArgumentList "-o","StrictHostKeyChecking=no","-o","ServerAliveInterval=30","-R","80:127.0.0.1:8000","nokey@localhost.run" -RedirectStandardOutput $tunnelLog -RedirectStandardError $tunnelErr -PassThru -NoNewWindow
+    $psi.FileName = "ssh.exe"
+    $psi.Arguments = "-o StrictHostKeyChecking=no -o ServerAliveInterval=30 -R 80:127.0.0.1:8000 nokey@localhost.run -- --output json"
 }
 
+$tunnelProc = [System.Diagnostics.Process]::Start($psi)
+$errQueue = [System.Collections.Concurrent.ConcurrentQueue[string]]::new()
+$errSub = Register-ObjectEvent -InputObject $tunnelProc -EventName ErrorDataReceived -Action {
+    if ($EventArgs.Data) { $Event.MessageData.Enqueue($EventArgs.Data) }
+} -MessageData $errQueue
+$tunnelProc.BeginErrorReadLine()
+
 try {
-    # 3. Wait for public HTTPS tunnel URL
     $tunnelUrl = $null
-    for ($i = 0; $i -lt 30; $i++) {
-        Start-Sleep -Seconds 1
-        $outText = if (Test-Path $tunnelLog) { Get-Content $tunnelLog -Raw -ErrorAction SilentlyContinue } else { "" }
-        $errText = if (Test-Path $tunnelErr) { Get-Content $tunnelErr -Raw -ErrorAction SilentlyContinue } else { "" }
-        $content = "$outText`n$errText"
-        if ($content -match '(https://[a-zA-Z0-9-]+\.(?:app\.lhr\.life|lhr\.life|trycloudflare\.com))') {
-            $tunnelUrl = $matches[1]
-            break
+    $deadline = (Get-Date).AddSeconds(30)
+
+    if ($useCloudflare) {
+        while ((Get-Date) -lt $deadline -and -not $tunnelProc.HasExited) {
+            $errLine = $null
+            if ($errQueue.TryDequeue([ref]$errLine)) {
+                if ($errLine -match '(https://[a-zA-Z0-9-]+\.trycloudflare\.com)') {
+                    $tunnelUrl = $matches[1]
+                    break
+                }
+            } else {
+                Start-Sleep -Milliseconds 200
+            }
         }
-        if ($tunnelProc.HasExited) {
-            Write-Host "Error: Tunnel process exited unexpectedly. Check $tunnelLog and $tunnelErr" -ForegroundColor Red
-            exit 1
+    } else {
+        while ((Get-Date) -lt $deadline -and -not $tunnelProc.HasExited) {
+            $line = $tunnelProc.StandardOutput.ReadLine()
+            if ($null -eq $line) { break }
+            try {
+                $evt = $line | ConvertFrom-Json -ErrorAction Stop
+                if ($evt.data -and $evt.data.address) {
+                    $tunnelUrl = "https://$($evt.data.address)"
+                    break
+                }
+            } catch {
+                if ($line -match '(https://[a-zA-Z0-9-]+\.(?:app\.lhr\.life|lhr\.life))') {
+                    $tunnelUrl = $matches[1]
+                    break
+                }
+            }
         }
     }
 
     if (-not $tunnelUrl) {
-        Write-Host "Error: Could not detect tunnel URL within 30s. Check $tunnelLog" -ForegroundColor Red
+        $errDump = @()
+        $tmp = $null
+        while ($errQueue.TryDequeue([ref]$tmp)) { $errDump += $tmp }
+        Write-Host "Error: Could not detect tunnel URL." -ForegroundColor Red
+        if ($errDump.Count -gt 0) {
+            Write-Host ($errDump -join "`n") -ForegroundColor DarkRed
+        }
         exit 1
     }
 
     Write-Host "[2/4] Tunnel live at: $tunnelUrl" -ForegroundColor Green
 
-    # 4. Update frontend/vercel.json (BOM-free UTF-8)
+    # 3. Update frontend/vercel.json (BOM-free UTF-8)
     Write-Host "[3/4] Updating frontend/vercel.json..." -ForegroundColor Yellow
     $vercelCfg = @{
         '$schema' = "https://openapi.vercel.sh/vercel.json"
@@ -135,7 +168,7 @@ try {
     } | ConvertTo-Json -Depth 4
     [System.IO.File]::WriteAllText($vercelJsonPath, $vercelCfg + "`n", [System.Text.UTF8Encoding]::new($false))
 
-    # 5. Redeploy Vercel production alias to point to the new tunnel URL
+    # 4. Redeploy Vercel production alias
     if (-not $SkipVercelDeploy) {
         Write-Host "[4/4] Updating Vercel production proxy..." -ForegroundColor Yellow
         Push-Location $frontendDir
@@ -158,9 +191,13 @@ try {
     Write-Host "==========================================================" -ForegroundColor Green
     Write-Host "Press Ctrl+C to stop the tunnel." -ForegroundColor DarkGray
 
-    $tunnelProc.WaitForExit()
+    # Drain stdout so SSH pipe never stalls while running
+    while (-not $tunnelProc.HasExited) {
+        $null = $tunnelProc.StandardOutput.ReadLine()
+    }
 } finally {
+    Unregister-Event -SubscriptionId $errSub.Id -ErrorAction SilentlyContinue
     if ($tunnelProc -and -not $tunnelProc.HasExited) {
-        Stop-Process -Id $tunnelProc.Id -Force -ErrorAction SilentlyContinue
+        $tunnelProc.Kill()
     }
 }
